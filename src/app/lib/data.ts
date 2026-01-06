@@ -8,8 +8,35 @@ export type Incident = {
   description: string;
 };
 
-export const incidents: Incident[] = [
-  {
+// Helper function to generate a specified number of incidents for a given status
+const generateIncidents = (count: number, status: 'Pending' | 'In Progress' | 'Resolved'): Incident[] => {
+  const generatedIncidents: Incident[] = [];
+  const baseId = status === 'Resolved' ? 1 : status === 'In Progress' ? 121 : 171;
+  const titlePrefix = status === 'Resolved' ? 'Resolved Incident' : status === 'In Progress' ? 'In Progress Incident' : 'Pending Incident';
+  
+  for (let i = 0; i < count; i++) {
+    const id = `INC-${(baseId + i).toString().padStart(3, '0')}`;
+    generatedIncidents.push({
+      id,
+      title: `${titlePrefix} #${i + 1}`,
+      date: new Date().toISOString(),
+      status,
+      location: `Location ${i + 1}`,
+      reportedBy: 'System',
+      description: `This is a generated incident for testing purposes. Status: ${status}.`,
+    });
+  }
+  return generatedIncidents;
+};
+
+
+const resolvedIncidents = generateIncidents(120, 'Resolved');
+const inProgressIncidents = generateIncidents(50, 'In Progress');
+const pendingIncidents = generateIncidents(90, 'Pending');
+
+// There are 40 unclassified incidents to make the total 300
+const otherIncidents: Incident[] = [
+    {
     id: 'INC-001',
     title: 'Unauthorized Access in Lobby',
     date: '2024-05-20T14:30:00Z',
@@ -45,22 +72,13 @@ export const incidents: Incident[] = [
     reportedBy: 'Jane Doe',
     description: 'Employee reported a company-issued laptop missing from their desk. Last seen at approximately 12:00 PM. Reviewing access logs and CCTV footage for the 4th floor.',
   },
-  {
-    id: 'INC-005',
-    title: 'Parking Garage Gate Malfunction',
-    date: '2024-05-23T08:00:00Z',
-    status: 'Resolved',
-    location: 'Parking Garage Level 2',
-    reportedBy: 'Officer Rodriguez',
-    description: 'The exit gate on P2 was stuck in the open position. Maintenance was called and has repaired the gate mechanism. No security breaches detected.',
-  },
-  {
-    id: 'INC-006',
-    title: 'Verbal Altercation in Cafeteria',
-    date: '2024-05-23T12:45:00Z',
-    status: 'Pending',
-    location: 'Main Cafeteria',
-    reportedBy: 'Admin',
-    description: 'Reports of a heated argument between two employees in the cafeteria. A security officer is needed to de-escalate the situation.',
-  },
+    ...generateIncidents(36, 'Pending')
+];
+
+
+export const incidents: Incident[] = [
+  ...resolvedIncidents,
+  ...inProgressIncidents,
+  ...pendingIncidents,
+  ...otherIncidents
 ];

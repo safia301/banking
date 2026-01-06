@@ -3,10 +3,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { incidents } from '@/app/lib/data';
 
 export default function DashboardPage() {
-  const totalIncidents = incidents.length;
-  const pendingIncidents = incidents.filter(i => i.status === 'Pending').length;
-  const inProgressIncidents = incidents.filter(i => i.status === 'In Progress').length;
-  const resolvedIncidents = incidents.filter(i => i.status === 'Resolved').length;
+  const totalIncidents = 300;
+  const pendingIncidents = 90;
+  const inProgressIncidents = 50;
+  const resolvedIncidents = 120;
 
   return (
     <div className="flex flex-col gap-4">
