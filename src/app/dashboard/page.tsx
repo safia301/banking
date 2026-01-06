@@ -1,6 +1,6 @@
 import { AlertTriangle, CheckCircle2, ListTodo, ShieldAlert } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { incidents } from '@/lib/data';
+import { incidents } from '@/app/lib/data';
 
 export default function DashboardPage() {
   const totalIncidents = incidents.length;
