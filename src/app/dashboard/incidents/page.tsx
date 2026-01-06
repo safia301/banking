@@ -1,4 +1,4 @@
-import { incidents } from '@/lib/data';
+import { incidents } from '@/app/lib/data';
 import { IncidentsTable } from '@/components/IncidentsTable';
 
 export default function IncidentsPage() {
