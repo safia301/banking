@@ -24,7 +24,7 @@ export default function DashboardPage() {
             <ShieldAlert className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{totalIncidents}</div>
+            <div className="text-4xl font-bold">{totalIncidents}</div>
             <p className="text-xs text-muted-foreground">All reported incidents</p>
           </CardContent>
         </Card>
@@ -34,7 +34,7 @@ export default function DashboardPage() {
             <AlertTriangle className="h-4 w-4 text-destructive" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-destructive">{pendingIncidents}</div>
+            <div className="text-4xl font-bold text-destructive">{pendingIncidents}</div>
             <p className="text-xs text-muted-foreground">Incidents awaiting action</p>
           </CardContent>
         </Card>
@@ -44,7 +44,7 @@ export default function DashboardPage() {
             <ListTodo className="h-4 w-4 text-accent-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-accent-foreground">{inProgressIncidents}</div>
+            <div className="text-4xl font-bold text-accent-foreground">{inProgressIncidents}</div>
             <p className="text-xs text-muted-foreground">Incidents actively being investigated</p>
           </CardContent>
         </Card>
@@ -54,7 +54,7 @@ export default function DashboardPage() {
             <CheckCircle2 className="h-4 w-4 text-emerald-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-emerald-500">{resolvedIncidents}</div>
+            <div className="text-4xl font-bold text-emerald-500">{resolvedIncidents}</div>
             <p className="text-xs text-muted-foreground">Successfully closed incidents</p>
           </CardContent>
         </Card>
