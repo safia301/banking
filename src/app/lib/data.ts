@@ -19,7 +19,7 @@ const generateIncidents = (count: number, status: 'Pending' | 'In Progress' | 'R
     generatedIncidents.push({
       id,
       title: `${titlePrefix} #${i + 1}`,
-      date: new Date().toISOString(),
+      date: '2024-05-23T10:00:00Z',
       status,
       location: `Location ${i + 1}`,
       reportedBy: 'System',
